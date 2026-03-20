@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Jenny Invitation</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: "Times New Roman", serif;
+    background: radial-gradient(circle, #ffd6d6, #ffb3b3, #ff8fa3);
+}
+
+/* LOADING */
+#loadingScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffccd5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.loading-text {
+    font-size: 20px;
+    color: #b3003c;
+}
+
+.bar {
+    width: 250px;
+    height: 12px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #ff4d6d;
+}
+
+/* CARD */
+.container {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    
+    box-shadow: 0 0 60px rgba(255, 0, 100, 0.5);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+
+    opacity: 0;
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* TITLE */
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #b3003c;
+}
+
+.divider {
+    width: 60%;
+    height: 2px;
+    background: #ff4d6d;
+    margin: 10px auto 20px;
+}
+
+.content {
+    line-height: 1.8;
+}
+
+/* INFO BOX */
+.info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f3;
+    border-radius: 15px;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.yes { background: #ff4d6d; color: white; }
+
+.no {
+    background: #6a040f;
+    color: white;
+    position: absolute;
+}
+
+/* RESULT */
+.result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.result img {
+    width: 120px;
+}
+
+/* FIREWORK */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: explode 1s forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+/* DECOR */
+.corner {
+    position: absolute;
+    font-size: 20px;
+    color: #ff4d6d;
+}
+.tl { top: 10px; left: 15px; }
+.tr { top: 10px; right: 15px; }
+.bl { bottom: 10px; left: 15px; }
+.br { bottom: 10px; right: 15px; }
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+    <div class="loading-text">💌 INVITATION LOADING...</div>
+    <div class="bar">
+        <div class="progress" id="progress"></div>
+    </div>
+</div>
+
+<!-- CARD -->
+<div class="container" id="mainBox">
+
+    <div class="corner tl">❤</div>
+    <div class="corner tr">❤</div>
+    <div class="corner bl">❤</div>
+    <div class="corner br">❤</div>
+
+    <div class="title">💌 THIỆP MỜI KỶ YẾU 💌</div>
+    <div class="divider"></div>
+
+    <div class="content">
+        👤 Jenny Thanh mời bạn <br><br>
+
+        <i>
+        "HÃY TRỞ THÀNH<br>
+        1 PHẦN CỦA TẤM ẢNH KỶ YẾU<br>
+        CÙNG MÌNH NHÉ 💖"
+        </i>
+    </div>
+
+    <div class="info">
+        ⏰ <b>Thời gian:</b><br>
+        8h00 - 9h00<br><br>
+
+        📍 <b>Địa điểm:</b><br>
+        THPT Ngô Quyền
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <div id="buttons">
+        <button class="yes" onclick="accept()">ACCEPT 💖</button>
+        <button class="no" id="noBtn">NO 😤</button>
+    </div>
+
+</div>
+
+<script>
+
+/* LOADING ANIMATION */
+let width = 0;
+let interval = setInterval(() => {
+    width++;
+    document.getElementById("progress").style.width = width + "%";
+
+    if(width >= 100){
+        clearInterval(interval);
+        document.getElementById("loadingScreen").style.display = "none";
+        document.getElementById("mainBox").style.display = "block";
+        setTimeout(()=>{
+            document.getElementById("mainBox").classList.add("show");
+        },100);
+    }
+}, 25);
+
+/* ACCEPT */
+function accept(){
+    result.innerHTML=`
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+    <div>😘 Jenny Thanh chờ bạn nheseeeee</div>
+    `;
+    buttons.style.display="none";
+    firework();
+}
+
+/* FIREWORK */
+function firework(){
+    for(let i=0;i<60;i++){
+        const f=document.createElement("div");
+        f.className="firework";
+        f.style.left="50%";
+        f.style.top="50%";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        f.style.setProperty('--x',(Math.random()*400-200)+'px');
+        f.style.setProperty('--y',(Math.random()*400-200)+'px');
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+/* NO CHẠY ĐIÊN */
+const noBtn=document.getElementById("noBtn");
+
+function moveNo(){
+    noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+    noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+</script>
+
+</body>
+</html>
